@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoRecipe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <hgroup>
+            <h1>EmoRecipe</h1>
+            <p>Choose your language and get a recipe that matches your mood!</p>
+        </hgroup>
+        
+        <form>
+            <label for="lang-select">Choose a language:</label>
+            <select id="lang-select" name="lang">
+                <option value="" disabled selected>-- Select a language --</option>
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="hi">हिंदी</option>
+            </select>
+        </form>
+
+        <article>
+            <h3>Record Audio</h3>
+            <button id="record-button" disabled>Start Recording</button>
+            <button id="stop-button" disabled>Stop Recording</button>
+        </article>
+        
+        <article>
+            <h3>Upload Audio</h3>
+            <label for="audio-file">Select .wav or .mp3 file:</label>
+            <input type="file" id="audio-file" accept=".wav, .mp3">
+            <button id="upload-button" disabled>Upload & Transcribe</button>
+        </article>
+
+        <article>
+            <h3>Type Your Mood</h3>
+            <label for="text-input">Enter your feeling:</label>
+            <input type="text" id="text-input" placeholder="e.g., I am so happy today!">
+            <button id="submit-text-button" disabled>Submit Text</button>
+        </article>
+
+        <button id="play-audio" disabled>Play Recipe Audio</button>
+
+        <div id="loading" style="display: none;">
+            <p aria-busy="true">Analyzing your mood...</p>
+        </div>
+
+        <div id="results" class="recipe-card" style="display: none;">
+            <h2>Your Emotion: <span id="emotion-display"></span></h2>
+            <h3><span id="recipe-title"></span></h3>
+            <p><span id="recipe-description"></span></p>
+            <details>
+                <summary><span id="recipe-details-label"></span></summary>
+                <div id="recipe-details">
+                    <h4>Ingredients:</h4>
+                    <ul id="ingredients-list"></ul>
+                    <h4>Steps:</h4>
+                    <ol id="steps-list"></ol>
+                    <p><strong>Calories:</strong> <span id="calories"></span></p>
+                </div>
+            </details>
+            
+            <div style="margin-top: 1rem; text-align: center;">
+                <button id="like-button" class="contrast" style="display: none;">👍 Like</button>
+                <button id="dislike-button" class="secondary" style="display: none;">👎 Dislike</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/history" role="button" class="secondary">View History Dashboard</a>
+        </div>
+    </main>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
